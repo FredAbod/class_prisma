@@ -55,10 +55,23 @@ const deleteUser = async (req, res, next) => {
   }
 };
 
+const getAllUsers = async (req, res, next) => {
+  try {
+    const page = parseInt(req.query.page) || 1;
+    const pageSize = parseInt(req.query.pageSize) || 10;
+    const users = await userService.getAllUsers(page, pageSize);
+    const safeUsers = users.map(({ password, ...safe }) => safe);
+    res.success(safeUsers, "Users retrieved successfully");
+  } catch (e) {
+    next(e);
+  }
+};
+
 module.exports = {
   createUser,
   loginUser,
   getUserById,
   updateUser,
   deleteUser,
+  getAllUsers,
 };

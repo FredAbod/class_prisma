@@ -8,6 +8,7 @@ router.post('/login', loginSchema, userController.loginUser);
 router.get('/:id', userController.getUserById);
 router.put('/:id', updateUserSchema, userController.updateUser);
 router.delete('/:id', userController.deleteUser);
+router.get('/', userController.getAllUsers);
 
 
 module.exports = router;

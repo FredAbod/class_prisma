@@ -60,10 +60,19 @@ async function deleteUser(id) {
   return { message: "User deleted successfully" };
 }
 
+async function getAllUsers(page, pageSize) {
+  const users = await prisma.user.findMany({
+    skip: (page - 1) * pageSize, 
+    take: pageSize, 
+  });
+  return users;
+}
+
 module.exports = {
   createUser,
   loginUser,
   getUserById,
   updateUser,
   deleteUser,
+  getAllUsers,
 };
